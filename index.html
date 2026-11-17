@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>TradeSkills — Learn. Practice. Improve.</title>
+<style>
+:root{--bg:#0b1220;--panel:#111c2e;--panel2:#17243a;--text:#eef4ff;--muted:#9aabc4;--line:#263650;--green:#28c58a;--red:#ff6577;--blue:#72a7ff;--gold:#f6c76b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial}button,input,select{font:inherit}button{cursor:pointer}.top{position:sticky;top:0;z-index:5;background:#0b1220ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:20px;font-weight:850;letter-spacing:-.5px}.brand span{color:var(--green)}.tag{font-size:11px;color:var(--muted)}.wrap{max-width:1100px;margin:auto;padding:20px 16px 60px}.hero{padding:26px 0 20px}.eyebrow{color:var(--green);font-weight:750;text-transform:uppercase;letter-spacing:1.4px;font-size:11px}.hero h1{font-size:clamp(30px,6vw,48px);line-height:1.08;margin:10px 0}.hero p{max-width:680px;color:var(--muted);margin:0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px}.stat b{display:block;font-size:22px}.stat small,.muted{color:var(--muted)}.tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 14px;position:sticky;top:58px;background:var(--bg);z-index:4}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:9px 14px;white-space:nowrap}.tab.active{background:#173d36;color:#a8f3d6;border-color:#286b59}.section{display:none}.section.active{display:block}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card h3{margin:0 0 7px;font-size:17px}.card p{color:var(--muted);margin:0 0 12px}.pill{display:inline-block;font-size:11px;border-radius:20px;padding:3px 8px;background:#20314b;color:#b9cfff;margin-bottom:9px}.btn{background:var(--green);color:#062218;border:0;border-radius:10px;padding:10px 14px;font-weight:750}.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.btn:disabled{opacity:.45;cursor:not-allowed}.lesson{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}.lesson ul{padding-left:20px}.lesson li{margin:6px 0}.notice{border-left:3px solid var(--gold);background:#292719;padding:12px;border-radius:8px;color:#f5e6bd;margin:14px 0}.chartbox{background:#0e1929;border:1px solid var(--line);border-radius:14px;padding:12px;overflow:hidden}.chartbox canvas{width:100%;height:260px;display:block}.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.controls select,.controls input{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:9px;border-radius:9px;max-width:100%}.result{padding:12px;border-radius:10px;background:var(--panel2);margin-top:12px}.question{font-weight:700;margin:10px 0}.option{display:block;width:100%;text-align:left;margin:7px 0;padding:11px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--text)}.option.correct{border-color:var(--green);background:#12382e}.option.wrong{border-color:var(--red);background:#3a2029}.progress{height:8px;background:#263650;border-radius:10px;overflow:hidden}.progress div{height:100%;background:var(--green);width:0}.footer{border-top:1px solid var(--line);padding-top:18px;margin-top:35px;color:var(--muted);font-size:12px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:11px}.stat b{font-size:18px}.wrap{padding:14px 12px 40px}.top{top:0}.tabs{top:56px}.chartbox canvas{height:220px}}
+</style>
+</head>
+<body>
+<header class="top"><div><div class="brand">Trade<span>Skills</span></div><div class="tag">LEARN • PRACTICE • IMPROVE</div></div><div class="tag">Beginner → Advanced</div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">Your trading learning hub</div><h1>Build skills.<br><span style="color:var(--green)">Not guesswork.</span></h1><p>Learn market basics, understand charts and indicators, practise with a simulated chart, and test your knowledge — all in one mobile-friendly place.</p></section>
+<div class="stats"><div class="stat"><b id="doneCount">0/8</b><small>Lessons completed</small></div><div class="stat"><b id="quizBest">0%</b><small>Best quiz score</small></div><div class="stat"><b>₹0</b><small>Practice risk</small></div></div>
+<nav class="tabs">
+<button class="tab active" data-tab="learn">Learn</button><button class="tab" data-tab="practice">Chart Practice</button><button class="tab" data-tab="crypto">Live Crypto</button><button class="tab" data-tab="quiz">Quiz</button><button class="tab" data-tab="plan">Trading Plan</button>
+</nav>
+<section id="learn" class="section active"><h2>Learning path</h2><p class="muted">Open a topic, study the key points, then mark it complete.</p><div id="lessonGrid" class="grid"></div></section>
+<section id="practice" class="section"><h2>Chart practice</h2><p class="muted">This is an educational, randomly generated chart — not live market data.</p>
+<div class="controls"><label class="muted">Pattern <select id="pattern"><option value="mixed">Mixed market</option><option value="up">Uptrend</option><option value="down">Downtrend</option><option value="side">Sideways</option></select></label><button class="btn secondary" id="newChart">Generate chart</button></div>
+<div class="chartbox"><canvas id="chart" width="900" height="360" aria-label="Simulated candlestick chart"></canvas></div>
+<div class="controls"><button class="btn secondary" data-observe="trend">Identify trend</button><button class="btn secondary" data-observe="support">Find support</button><button class="btn secondary" data-observe="resistance">Find resistance</button></div><div id="chartFeedback" class="result muted">Choose an exercise after viewing the chart.</div>
+<div class="notice">Practice only: prices are simulated. Do not use this chart to make real trades or investment decisions.</div></section>
+
+<section id="crypto" class="section">
+<h2>Live Crypto Terminal</h2>
+<p class="muted">Live public spot-market candles streamed from Binance. The analysis is rule-based and educational, not a guaranteed AI prediction.</p>
+<div class="controls">
+<label class="muted">Coin <select id="cryptoSymbol"><option value="BTCUSDT">BTC / USDT</option><option value="ETHUSDT">ETH / USDT</option><option value="SOLUSDT">SOL / USDT</option><option value="BNBUSDT">BNB / USDT</option><option value="XRPUSDT">XRP / USDT</option><option value="DOGEUSDT">DOGE / USDT</option><option value="ADAUSDT">ADA / USDT</option><option value="AVAXUSDT">AVAX / USDT</option></select></label>
+<label class="muted">Timeframe <select id="cryptoInterval"><option>1m</option><option>5m</option><option selected>15m</option><option>1h</option><option>4h</option><option>1d</option></select></label>
+<button class="btn secondary" id="cryptoRefresh">Refresh</button>
+</div>
+<div class="card" style="margin-bottom:12px">
+<div class="muted" id="cryptoStatus">Connecting to market data…</div>
+<div style="font-size:clamp(25px,6vw,34px);font-weight:850" id="cryptoPrice">—</div>
+<div class="muted" id="cryptoChange">Waiting for data</div>
+</div>
+<div class="chartbox"><div id="liveChart" style="height:320px;width:100%"></div></div>
+<div class="grid" style="margin-top:12px">
+<div class="card"><span class="pill">Signal analysis</span><h3 id="signalTitle">Waiting for data</h3><p id="signalReason" class="muted">Load market candles to calculate indicators.</p><div class="muted">RSI (14): <b id="rsiValue">—</b></div><div class="muted">EMA 9 / EMA 21: <b id="emaValue">—</b></div><div class="muted">MACD histogram: <b id="macdValue">—</b></div></div>
+<div class="card"><span class="pill">Illustrative trade levels</span><div class="muted">Entry reference</div><h3 id="entryValue">—</h3><div class="muted">Stop-loss reference</div><h3 id="stopValue">—</h3><div class="muted">Target (2R reference)</div><h3 id="targetValue">—</h3><div class="muted" id="riskText">Levels appear after data loads.</div></div>
+</div>
+<div class="card" style="margin-top:12px">
+<h3>Position size calculator</h3><p class="muted">Educational calculator. Enter account value and risk percentage.</p>
+<div class="controls"><input id="accountSize" type="number" min="0" value="10000" placeholder="Account value (USDT)"><input id="riskPercent" type="number" min="0.1" max="5" step="0.1" value="1" placeholder="Risk %"><button class="btn secondary" id="calcSize">Calculate</button></div>
+<div id="positionResult" class="result muted">Position size will be calculated when entry and stop levels are available.</div>
+</div>
+<div class="notice">Important: This page provides technical indicator rules, not personalised financial advice or a real AI model. BUY/SELL/WAIT labels can be wrong and can change quickly. Never trade solely on these labels. Spot data only; no order execution, futures data, or brokerage connection. Fees, slippage and liquidity are not included.</div>
+</section>
+
+<section id="quiz" class="section"><h2>Knowledge check</h2><p class="muted">10 questions, one at a time. Your best score is saved on this device.</p><div class="progress"><div id="quizProgress"></div></div><div id="quizArea" class="card" style="margin-top:14px"></div></section>
+<section id="plan" class="section"><h2>Simple trading plan checklist</h2><p class="muted">Build a repeatable process before risking real money.</p><div class="card" id="checklist">
+<label><input type="checkbox"> I know the instrument and timeframe I am studying.</label><hr>
+<label><input type="checkbox"> I have defined entry, stop-loss and exit rules.</label><hr>
+<label><input type="checkbox"> I know my maximum risk before entering.</label><hr>
+<label><input type="checkbox"> I will practise on paper/demo before using real money.</label><hr>
+<label><input type="checkbox"> I will record the reason and result of each practice trade.</label><hr>
+<label><input type="checkbox"> I will avoid revenge trading and emotional decisions.</label>
+</div><div class="notice">Risk reminder: leverage magnifies both profits and losses. Beginners should avoid leveraged derivatives and never risk borrowed money.</section>
+<div class="footer">TradeSkills is an educational project, not financial advice. No live prices, trade signals, brokerage connection or profit guarantee are provided. Markets involve risk; learn and use a regulated platform's official information.</div>
+</main>
+<script src="https://unpkg.com/lightweight-charts@5.0.8/dist/lightweight-charts.standalone.production.js">
+// LIVE CRYPTO TERMINAL — public market data only; no API key required.
+let liveChart=null, candleSeries=null, liveSocket=null, liveCandles=[], currentLevels=null, reconnectTimer=null;
+const $ = id => document.getElementById(id);
+function fmtPrice(v){return Number(v).toLocaleString('en-US',{maximumFractionDigits:8});}
+function ema(values,period){let k=2/(period+1),out=[],prev=values[0];values.forEach((v,i)=>{prev=i===0?v:v*k+prev*(1-k);out.push(prev)});return out;}
+function rsi(values,period=14){if(values.length<=period)return 50;let gains=0,losses=0;for(let i=values.length-period;i<values.length;i++){let d=values[i]-values[i-1];if(d>0)gains+=d;else losses-=d;}if(losses===0)return 100;return 100-100/(1+(gains/period)/(losses/period));}
+function calcAnalysis(){
+ if(liveCandles.length<30)return;
+ const closes=liveCandles.map(x=>x.close),e9=ema(closes,9),e21=ema(closes,21),fast=ema(closes,12),slow=ema(closes,26),macd=fast.map((v,i)=>v-slow[i]),sig=ema(macd,9),hist=macd.map((v,i)=>v-sig[i]),rv=rsi(closes),last=closes.at(-1),trend=e9.at(-1)>e21.at(-1),momentum=hist.at(-1)>0;
+ let label='WAIT',reason='Indicators are mixed. Wait for clearer confirmation.';
+ if(trend&&momentum&&rv>=50&&rv<70){label='BUY BIAS';reason='EMA 9 is above EMA 21, MACD histogram is positive, and RSI supports upward momentum.';}
+ else if(!trend&&!momentum&&rv<50&&rv>30){label='SELL BIAS';reason='EMA 9 is below EMA 21, MACD histogram is negative, and RSI supports downward momentum.';}
+ else if(rv>=70){label='WAIT';reason='RSI is elevated; avoid chasing a potentially extended move.';}
+ else if(rv<=30){label='WAIT';reason='RSI is low; wait for price confirmation instead of assuming a reversal.';}
+ const recent=liveCandles.slice(-14),low=Math.min(...recent.map(x=>x.low)),high=Math.max(...recent.map(x=>x.high));
+ let stop,target;if(label==='BUY BIAS'){stop=low;target=last+2*(last-stop);}else if(label==='SELL BIAS'){stop=high;target=last-2*(stop-last);}else{stop=low;target=high;}
+ currentLevels={entry:last,stop,target,label};
+ $('signalTitle').textContent=label;$('signalTitle').style.color=label==='BUY BIAS'?'#28c58a':label==='SELL BIAS'?'#ff6577':'#f6c76b';
+ $('signalReason').textContent=reason;$('rsiValue').textContent=rv.toFixed(1);$('emaValue').textContent=fmtPrice(e9.at(-1))+' / '+fmtPrice(e21.at(-1));$('macdValue').textContent=hist.at(-1).toFixed(5);
+ $('entryValue').textContent=fmtPrice(last);$('stopValue').textContent=fmtPrice(stop);$('targetValue').textContent=fmtPrice(target);
+ $('riskText').textContent=label==='WAIT'?'No directional setup: levels show recent range only.':'Illustrative 2R level using recent 14-candle extreme; not a confirmed order.';
+}
+function updateLivePrice(price){$('cryptoPrice').textContent=fmtPrice(price)+' USDT';}
+function initLiveChart(){
+ const el=$('liveChart');
+ el.innerHTML='';
+ const symbol=$('cryptoSymbol').value,interval=$('cryptoInterval').value;
+ const tvInterval=({ '1m':'1','5m':'5','15m':'15','1h':'60','4h':'240','1d':'D' })[interval]||'15';
+ const wrap=document.createElement('div');
+ wrap.className='tradingview-widget-container';
+ wrap.style.cssText='height:500px;width:100%';
+ const widget=document.createElement('div');
+ widget.className='tradingview-widget-container__widget';
+ widget.style.cssText='height:calc(100% - 32px);width:100%';
+ wrap.appendChild(widget);
+ const credit=document.createElement('div');
+ credit.style.cssText='font-size:11px;text-align:center;padding:4px;color:#9aabc4';
+ credit.innerHTML='<a href="https://www.tradingview.com/" target="_blank" rel="noopener">Charts by TradingView</a>';
+ wrap.appendChild(credit);
+ const script=document.createElement('script');
+ script.type='text/javascript';
+ script.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
+ script.async=true;
+ script.text=JSON.stringify({
+   autosize:true,
+   symbol:'BINANCE:'+symbol,
+   interval:tvInterval,
+   timezone:'Asia/Kolkata',
+   theme:'dark',
+   style:'1',
+   locale:'en',
+   allow_symbol_change:true,
+   calendar:false,
+   support_host:'https://www.tradingview.com',
+   withdateranges:true,
+   hide_side_toolbar:false,
+   details:true,
+   hotlist:false,
+   show_popup_button:true,
+   studies:['STD;RSI','STD;MACD','Volume']
+ });
+ wrap.appendChild(script);
+ el.appendChild(wrap);
+ liveChart=null;candleSeries=null;
+}
+function disconnectLive(){if(liveSocket){liveSocket.onclose=null;liveSocket.close();liveSocket=null;}if(reconnectTimer){clearTimeout(reconnectTimer);reconnectTimer=null;}}
+async function loadCrypto(){
+ disconnectLive();liveCandles=[];currentLevels=null;$('cryptoStatus').textContent='Loading historical candles…';$('signalTitle').textContent='Calculating…';
+ initLiveChart();
+ const symbol=$('cryptoSymbol').value,interval=$('cryptoInterval').value;
+ try{
+  const url=`https://data-api.binance.vision/api/v3/klines?symbol=${symbol}&interval=${interval}&limit=200`;
+  const res=await fetch(url);if(!res.ok)throw new Error('Market data request failed ('+res.status+')');
+  const rows=await res.json();
+  liveCandles=rows.map(r=>({time:Math.floor(r[0]/1000),open:+r[1],high:+r[2],low:+r[3],close:+r[4],volume:+r[5]}));
+  candleSeries.setData(liveCandles);liveChart.timeScale().fitContent();updateLivePrice(liveCandles.at(-1).close);calcAnalysis();
+  $('cryptoStatus').textContent='● Live connection starting — '+symbol+' · '+interval;
+  const stream=`${symbol.toLowerCase()}@kline_${interval}`;
+  liveSocket=new WebSocket(`wss://data-stream.binance.vision:443/ws/${stream}`);
+  liveSocket.onopen=()=>$('cryptoStatus').textContent='● Live · Binance public market stream';
+  liveSocket.onmessage=e=>{const msg=JSON.parse(e.data),k=msg.k;if(!k)return;const c={time:Math.floor(k.t/1000),open:+k.o,high:+k.h,low:+k.l,close:+k.c,volume:+k.v};if(liveCandles.length&&liveCandles.at(-1).time===c.time)liveCandles[liveCandles.length-1]=c;else liveCandles.push(c);if(liveCandles.length>300)liveCandles.shift();candleSeries.update(c);updateLivePrice(c.close);calcAnalysis();};
+  liveSocket.onerror=()=>{$('cryptoStatus').textContent='Live stream error. Trying to reconnect…';};
+  liveSocket.onclose=()=>{if($('crypto').classList.contains('active'))reconnectTimer=setTimeout(loadCrypto,5000);};
+ }catch(err){$('cryptoStatus').textContent='TradingView chart should still work. Indicator feed unavailable: '+err.message;$('signalTitle').textContent='No signal';$('signalReason').textContent='No reliable market data is available.';}
+}
+$('cryptoRefresh').onclick=loadCrypto;$('cryptoSymbol').onchange=loadCrypto;$('cryptoInterval').onchange=loadCrypto;
+$('calcSize').onclick=()=>{if(!currentLevels){$('positionResult').textContent='Wait for market data first.';return;}const account=+$('accountSize').value,risk=+$('riskPercent').value;if(!(account>0&&risk>0&&risk<=5)){ $('positionResult').textContent='Enter a positive account value and risk from 0.1% to 5%.';return;}const riskCash=account*risk/100,distance=Math.abs(currentLevels.entry-currentLevels.stop);if(!distance){$('positionResult').textContent='Cannot calculate: entry and stop are equal.';return;}const qty=riskCash/distance;$('positionResult').textContent=`Risk budget: ${fmtPrice(riskCash)} USDT · Approx. quantity: ${qty.toFixed(6)} · Approx. position value: ${fmtPrice(qty*currentLevels.entry)} USDT. Excludes fees, slippage and leverage.`;};
+const cryptoTab=document.querySelector('[data-tab="crypto"]');cryptoTab.addEventListener('click',()=>{if(!liveCandles.length)loadCrypto();});
+
+</script>
+<script>
+const lessons=[
+{title:"Market foundations",level:"Beginner",desc:"Understand what markets are and how orders work.",points:["A share represents a unit of ownership in a company; crypto assets are different and can be highly volatile.","A market order aims for immediate execution at the available price; the final price can differ.","A limit order sets the maximum buy price or minimum sell price you accept.","Learn the difference between investing, trading, delivery and intraday before placing orders."]},
+{title:"Candlesticks",level:"Beginner",desc:"Read open, high, low and close (OHLC).",points:["The candle body shows the distance between open and close.","Wicks show the high and low reached during that time period.","A green candle usually means close above open; red usually means close below open.","One candle alone is not a reliable buy or sell signal. Read context and volume too."]},
+{title:"Support & resistance",level:"Beginner",desc:"Study areas where price has reacted before.",points:["Support is an area where buying interest has previously appeared.","Resistance is an area where selling pressure has previously appeared.","Treat them as zones, not exact guaranteed price lines.","A breakout can fail; wait for confirmation and plan risk."]},
+{title:"Trendlines & market structure",level:"Intermediate",desc:"Identify higher highs, higher lows and ranges.",points:["An uptrend often forms higher highs and higher lows.","A downtrend often forms lower highs and lower lows.","Connect meaningful swing points; do not force a line to fit the chart.","Sideways markets move within a range and can produce false breakouts."]},
+{title:"Volume analysis",level:"Intermediate",desc:"Understand participation behind price movement.",points:["Volume measures how much of an asset traded in a period.","A breakout with increased volume may show stronger participation, but is not guaranteed.","Compare volume with recent periods and the asset's normal activity.","Volume interpretation differs across markets and data providers."]},
+{title:"Indicators: RSI & MACD",level:"Intermediate",desc:"Use indicators as supporting tools, not predictions.",points:["RSI measures recent momentum; 70/30 are common reference levels, not automatic signals.","MACD compares moving averages to study momentum and trend changes.","Indicators can lag because they use past price data.","Avoid stacking many indicators that repeat the same information."]},
+{title:"Fibonacci retracement",level:"Advanced",desc:"Learn common retracement reference levels.",points:["Common levels include 23.6%, 38.2%, 50%, 61.8% and 78.6%.","Draw from a clear swing low to swing high in an up move, and reverse for a down move.","Levels are areas to watch, not guaranteed reversal points.","Use market structure and a defined invalidation level alongside it."]},
+{title:"Risk management",level:"Essential",desc:"Protect capital and control position size.",points:["Decide the maximum acceptable loss before entering a trade.","A stop-loss does not guarantee the exact exit price, especially in fast markets or gaps.","Position size should be based on your risk limit and stop distance.","Keep a journal; review a meaningful sample rather than judging one trade."]}
+];
+const lessonGrid=document.getElementById('lessonGrid');
+let completed=JSON.parse(localStorage.getItem('ts_done')||'[]');
+function renderLessons(){lessonGrid.innerHTML='';lessons.forEach((l,i)=>{const el=document.createElement('article');el.className='card';el.innerHTML=`<span class="pill">${l.level}</span><h3>${i+1}. ${l.title}</h3><p>${l.desc}</p><button class="btn secondary" aria-expanded="false">Open lesson</button><div class="lesson" hidden><ul>${l.points.map(p=>`<li>${p}</li>`).join('')}</ul><button class="btn">${completed.includes(i)?'Completed ✓':'Mark complete'}</button></div>`;const open=el.querySelector('.btn.secondary'),body=el.querySelector('.lesson'),done=body.querySelector('.btn');open.onclick=()=>{body.hidden=!body.hidden;open.textContent=body.hidden?'Open lesson':'Close lesson';open.setAttribute('aria-expanded',String(!body.hidden));};done.onclick=()=>{if(!completed.includes(i))completed.push(i);else completed=completed.filter(x=>x!==i);localStorage.setItem('ts_done',JSON.stringify(completed));renderLessons();};lessonGrid.appendChild(el)});document.getElementById('doneCount').textContent=completed.length+'/8'}
+renderLessons();
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===b.dataset.tab));if(b.dataset.tab==='practice')drawChart();}));
+function nav(tab){document.querySelector(`[data-tab="${tab}"]`).click()}
+let candles=[];
+function makeCandles(){let mode=document.getElementById('pattern').value,price=100; candles=[];for(let i=0;i<45;i++){let drift=mode==='up'?.65:mode==='down'?-.65:mode==='side'?0:Math.sin(i/5)*.45;let change=drift+(Math.random()-.5)*3;let o=price,c=price+change,h=Math.max(o,c)+Math.random()*1.7,l=Math.min(o,c)-Math.random()*1.7;candles.push({o,c,h,l});price=c;}}
+function drawChart(){if(!candles.length)makeCandles();const cv=document.getElementById('chart'),ctx=cv.getContext('2d'),w=cv.width,h=cv.height;ctx.clearRect(0,0,w,h);let min=Math.min(...candles.map(x=>x.l))-2,max=Math.max(...candles.map(x=>x.h))+2;let y=v=>h-25-(v-min)/(max-min)*(h-50);ctx.strokeStyle='#263650';ctx.lineWidth=1;for(let j=0;j<5;j++){let yy=25+j*(h-50)/4;ctx.beginPath();ctx.moveTo(35,yy);ctx.lineTo(w-10,yy);ctx.stroke();}let step=(w-55)/candles.length; candles.forEach((d,i)=>{let x=40+i*step+step/2,up=d.c>=d.o;ctx.strokeStyle=up?'#28c58a':'#ff6577';ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();ctx.moveTo(x,y(d.h));ctx.lineTo(x,y(d.l));ctx.stroke();let top=y(Math.max(d.o,d.c)),bottom=y(Math.min(d.o,d.c));ctx.fillRect(x-step*.28,top,Math.max(3,step*.56),Math.max(2,bottom-top));});ctx.fillStyle='#9aabc4';ctx.font='13px system-ui';ctx.fillText('SIMULATED PRICE',12,16);}
+document.getElementById('newChart').onclick=()=>{makeCandles();drawChart();document.getElementById('chartFeedback').textContent='New simulated chart generated. Select an exercise.'};
+document.getElementById('pattern').onchange=()=>{makeCandles();drawChart()};
+document.querySelectorAll('[data-observe]').forEach(b=>b.onclick=()=>{let type=b.dataset.observe,values=candles.map(c=>c.c),last=values.slice(-8),first=values.slice(0,8),msg='';if(type==='trend'){let delta=values.at(-1)-values[0];msg=delta>4?'Overall simulated movement is upward. Check whether higher highs and higher lows are forming.':delta< -4?'Overall simulated movement is downward. Check for lower highs and lower lows.':'Movement looks relatively mixed or range-bound. Zoom out and inspect swing points.';}else{let edge=type==='support'?Math.min(...candles.map(c=>c.l)):Math.max(...candles.map(c=>c.h));msg=`Approximate ${type} area in this sample: ${edge.toFixed(2)}. This is only the extreme of the displayed sample, not a confirmed level.`;}document.getElementById('chartFeedback').textContent=msg;});
+makeCandles();
+const questions=[
+['What information does a candle body show?',['Open and close','Only volume','Only high and low'],0,'The body represents the open-to-close range.'],
+['What do candle wicks show?',['Broker fees','High and low','Company profit'],1,'Wicks show the highest and lowest traded prices in that period.'],
+['Support is best described as…',['A guaranteed floor','An area where buying interest appeared','A broker account'],1,'Support is an area, not a guaranteed floor.'],
+['An uptrend commonly forms…',['Lower highs and lower lows','Higher highs and higher lows','Only flat candles'],1,'Higher highs and higher lows are common uptrend structure.'],
+['What does volume measure?',['Trading activity/quantity','Price direction certainty','Future profit'],0,'Volume measures activity, not certainty.'],
+['RSI is mainly used to study…',['Momentum','Company ownership','Brokerage charges'],0,'RSI is a momentum oscillator.'],
+['A limit buy order sets…',['Maximum price you are willing to pay','Guaranteed execution','A guaranteed profit'],0,'A limit order controls the price, but may not execute.'],
+['A stop-loss…',['Guarantees no loss','Helps define an exit if price moves against you','Guarantees exact execution price'],1,'Execution can differ in fast markets or gaps.'],
+['Fibonacci 61.8% is…',['A common reference level','A guaranteed reversal','A trading fee'],0,'It is a commonly watched retracement reference.'],
+['Before a trade, you should define…',['Entry, exit and risk','Only expected profit','A random quantity'],0,'Plan the entry, invalidation/stop and position risk before acting.']
+];
+let qi=0,score=0,answered=false;let best=Number(localStorage.getItem('ts_best')||0);document.getElementById('quizBest').textContent=best+'%';
+function showQ(){let area=document.getElementById('quizArea');if(qi>=questions.length){let pct=Math.round(score/questions.length*100);if(pct>best){best=pct;localStorage.setItem('ts_best',best);document.getElementById('quizBest').textContent=best+'%';}area.innerHTML=`<h3>Quiz complete!</h3><p>You scored <b>${score}/${questions.length} (${pct}%)</b>.</p><button class="btn" id="restart">Try again</button>`;document.getElementById('restart').onclick=()=>{qi=0;score=0;showQ()};document.getElementById('quizProgress').style.width='100%';return;}answered=false;let q=questions[qi];document.getElementById('quizProgress').style.width=(qi/questions.length*100)+'%';area.innerHTML=`<span class="pill">Question ${qi+1} of ${questions.length}</span><div class="question">${q[0]}</div><div id="opts"></div><div id="explain" class="muted"></div><button class="btn" id="next" disabled>${qi===questions.length-1?'Finish':'Next question'}</button>`;q[1].forEach((op,i)=>{let b=document.createElement('button');b.className='option';b.textContent=String.fromCharCode(65+i)+'. '+op;b.onclick=()=>{if(answered)return;answered=true;if(i===q[2]){score++;b.classList.add('correct')}else{b.classList.add('wrong');document.querySelectorAll('.option')[q[2]].classList.add('correct')}document.getElementById('explain').textContent=q[3];document.getElementById('next').disabled=false;};document.getElementById('opts').appendChild(b)});document.getElementById('next').onclick=()=>{qi++;showQ()};}
+showQ();
+</script>
+</body></html>
